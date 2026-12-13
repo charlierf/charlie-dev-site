@@ -13,6 +13,7 @@ RewriteRule ^(convencao-e-regimento-do-condominio-o-que-sao-e-como-fazer|direito
 
 # 301 Permanent Redirects for legacy WordPress pages & taxonomies
 RewriteRule ^blog(/.*)?$ https://adv.charliefonseca.com.br/blog/ [R=301,L]
+RewriteRule ^lawra/?$ https://adv.charliefonseca.com.br/lawra/ [R=301,L]
 RewriteRule ^link-na-bio/?$ https://adv.charliefonseca.com.br/link-na-bio/ [R=301,L]
 RewriteRule ^politica-de-privacidade/?$ https://adv.charliefonseca.com.br/politica-de-privacidade/ [R=301,L]
 RewriteRule ^(agendamento|fale-conosco|pagina-exemplo)/?$ https://adv.charliefonseca.com.br/#contato [R=301,L,NE]

@@ -26,6 +26,7 @@ EXPECTED_POST_SLUGS = [
 
 LEGACY_ROUTES_IN_HTACCESS = [
     "blog",
+    "lawra",
     "link-na-bio",
     "politica-de-privacidade",
     "agendamento",
@@ -65,7 +66,7 @@ def check_required_files() -> None:
         "adv/api/lawra.php", "adv/api/db.php", "adv/api/mailer.php", "adv/api/admin.php", "adv/api/prompt.txt", "adv/api/config.example.php", "adv/api/.htaccess", "adv/api/data/.htaccess",
         "adv/admin/index.html", "adv/admin/admin.css", "adv/admin/admin.js",
         "adv/.htaccess", "adv/robots.txt", "adv/sitemap.xml", "adv/llms.txt",
-        "adv/blog/index.html", "adv/politica-de-privacidade/index.html", "adv/link-na-bio/index.html",
+        "adv/blog/index.html", "adv/lawra/index.html", "adv/politica-de-privacidade/index.html", "adv/link-na-bio/index.html",
         "adv/assets/logo-adv.png", "adv/assets/charlie-adv.jpg", "adv/assets/grad-law.jpg", "adv/assets/lawra.png", "adv/assets/hero-bg.jpeg", "adv/assets/favicon.png",
     ]
     for slug in EXPECTED_POST_SLUGS:

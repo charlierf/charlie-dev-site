@@ -13,8 +13,9 @@ import sqlite3
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 ROOT = Path(__file__).resolve().parent.parent
 ADV_DIR = ROOT / "adv"
@@ -24,7 +25,142 @@ PROMPT_FILE = ADV_DIR / "api" / "prompt.txt"
 DEFAULT_MODEL = "gemini-3-flash-preview"
 
 SESSIONS: dict[str, bool] = {}
-COMPLETE_RE = re.compile(r"<!--LAWRA_COMPLETE:(\{.*?\})-->", re.S)
+BRACKET_COMPLETE_RE = re.compile(
+    r"\[\[LAWRA_COMPLETE\]\]\s*(?:```(?:json)?\s*)?(\{.*?\})(?:\s*```)?\s*\[\[/LAWRA_COMPLETE\]\]",
+    re.S | re.I,
+)
+BRACKET_STRIP_RE = re.compile(r"\[\[LAWRA_COMPLETE\]\].*?\[\[/LAWRA_COMPLETE\]\]", re.S | re.I)
+COMMENT_COMPLETE_RE = re.compile(r"<!--LAWRA_COMPLETE:(\{.*?\})-->", re.S)
+
+FIELD_PATTERNS = {
+    "client_name": re.compile(r"^(?:Nome(?: do cliente| completo)?|Client name)\s*:\s*(.+)$", re.I),
+    "contacts": re.compile(r"^(?:Contatos?|Telefone|WhatsApp|E-?mail|Contacts?)\s*:\s*(.+)$", re.I),
+    "location": re.compile(r"^(?:Localiza[çc][ãa]o|Cidade(?:\s*\/\s*Estado)?|Location)\s*:\s*(.+)$", re.I),
+    "area_of_law": re.compile(r"^(?:[ÁA]rea(?: do [Dd]ireito| jur[íi]dica)?|Area of law)\s*:\s*(.+)$", re.I),
+    "responsible_attorney": re.compile(r"^(?:Advogado(?: [Rr]espons[áa]vel)?|Responsible attorney)\s*:\s*(.+)$", re.I),
+    "case_summary": re.compile(r"^(?:Resumo(?: do caso)?|Case summary)\s*:\s*(.+)$", re.I),
+    "viability_assessment": re.compile(r"^(?:(?:Avalia[çc][ãa]o de )?[Vv]iabilidade|Viability assessment)\s*:\s*(.+)$", re.I),
+}
+
+USER_AFFIRM_RE = re.compile(
+    r"\b(sim|correto|correta|certinho|certo|confirmo|confirmado|pode enviar|pode mandar|tudo certo|est[aá] certo|autorizo|concordo|ok|exato|perfeito|envie|encaminhe)\b",
+    re.I,
+)
+USER_NEGATE_RE = re.compile(
+    r"\b(n[aã]o\s+(?:est[aá]|confirmo|autorizo|envie)|corrigir|alterar|errado|errada)\b",
+    re.I,
+)
+REPLY_FORWARD_RE = re.compile(
+    r"(?:encaminhad[ao]|enviad[ao]|encaminhei|enviei|enviamos|encaminhamos|receber[aá]|entrar[aá] em contato|dentro de 24|em at[eé] 24)",
+    re.I,
+)
+
+
+def extract_fields_from_text(text: str) -> dict[str, str]:
+    extracted: dict[str, str] = {}
+    for raw_line in text.splitlines():
+        line = re.sub(r"^[>*•\-#\s]+", "", raw_line.strip())
+        line = line.replace("**", "").replace("__", "").replace("`", "").strip()
+        if not line:
+            continue
+        for key, pat in FIELD_PATTERNS.items():
+            m = pat.match(line)
+            if m:
+                val = m.group(1).strip()
+                if val and val.lower() not in ("—", "-", "n/a", "não informado", "não informada"):
+                    extracted[key] = val
+                break
+    if extracted and not extracted.get("responsible_attorney"):
+        extracted["responsible_attorney"] = "Charlie Fonseca"
+    return extracted
+
+
+def parse_completion_marker(raw_reply: str) -> tuple[bool, str, dict]:
+    m = BRACKET_COMPLETE_RE.search(raw_reply)
+    if m:
+        clean_reply = BRACKET_STRIP_RE.sub("", raw_reply).strip()
+        strip_matched = True
+    else:
+        m = COMMENT_COMPLETE_RE.search(raw_reply)
+        if not m:
+            return False, raw_reply, {}
+        clean_reply = COMMENT_COMPLETE_RE.sub("", raw_reply).strip()
+        strip_matched = True
+
+    fields: dict = {}
+    try:
+        parsed_meta = json.loads(m.group(1))
+        if isinstance(parsed_meta, dict):
+            fields = {
+                "status": "completed",
+                "client_name": str(parsed_meta.get("client_name") or "").strip(),
+                "contacts": str(parsed_meta.get("contacts") or "").strip(),
+                "location": str(parsed_meta.get("location") or "").strip(),
+                "area_of_law": str(parsed_meta.get("area_of_law") or "").strip(),
+                "responsible_attorney": str(parsed_meta.get("responsible_attorney") or "Charlie Fonseca").strip() or "Charlie Fonseca",
+                "case_summary": str(parsed_meta.get("case_summary") or "").strip(),
+                "viability_assessment": str(parsed_meta.get("viability_assessment") or "").strip(),
+            }
+    except json.JSONDecodeError:
+        pass
+    return strip_matched, clean_reply, fields
+
+
+def detect_implicit_completion(stored_messages: list[dict], clean_reply: str) -> dict | None:
+    candidate = extract_fields_from_text(clean_reply)
+    if len(candidate) < 3:
+        for msg in reversed(stored_messages):
+            if msg.get("role") != "model":
+                continue
+            ext = extract_fields_from_text(str(msg.get("text") or ""))
+            if len(ext) >= 3:
+                candidate = ext
+                break
+    if len(candidate) < 3:
+        return None
+
+    last_user_text = ""
+    for msg in reversed(stored_messages):
+        if msg.get("role") == "user":
+            last_user_text = str(msg.get("text") or "").strip()
+            break
+
+    user_confirmed = False
+    if last_user_text and len(last_user_text) <= 220:
+        user_confirmed = bool(USER_AFFIRM_RE.search(last_user_text) and not USER_NEGATE_RE.search(last_user_text))
+
+    reply_forwards = bool(REPLY_FORWARD_RE.search(clean_reply))
+    if not user_confirmed and not reply_forwards:
+        return None
+
+    candidate["status"] = "completed"
+    return candidate
+
+
+def build_datetime_context() -> str:
+    try:
+        now = datetime.now(ZoneInfo("America/Maceio"))
+    except Exception:
+        now = datetime.now(timezone(timedelta(hours=-3)))
+
+    weekdays = ["segunda-feira", "terça-feira", "quarta-feira", "quinta-feira", "sexta-feira", "sábado", "domingo"]
+    months = [
+        "janeiro", "fevereiro", "março", "abril", "maio", "junho",
+        "julho", "agosto", "setembro", "outubro", "novembro", "dezembro",
+    ]
+    dow = weekdays[now.weekday()]
+    month = months[now.month - 1]
+    in_hours = (0 <= now.weekday() <= 4) and (9 <= now.hour < 18)
+    hours_note = (
+        "Sim (dentro do horário comercial: segunda a sexta, 09h às 18h)."
+        if in_hours
+        else "Não (fora do horário comercial: segunda a sexta, 09h às 18h; o advogado responde em até 24h em dias úteis)."
+    )
+    return (
+        "\n\n• CURRENT DATE & TIME CONTEXT (Brazil — Aracaju/SE, UTC-3):\n"
+        f" - Today is {dow}, {now.day} de {month} de {now.year} ({now.strftime('%Y-%m-%d')}), current local time {now.strftime('%H:%M')}.\n"
+        f" - Office currently in business hours: {hours_note}"
+    )
 
 
 def utc_now() -> str:
@@ -184,7 +320,7 @@ class AdvDevHandler(http.server.SimpleHTTPRequestHandler):
         sid = normalize_session_id(payload.get("session_id"))
 
         stored = []
-        for msg in (payload.get("messages") or [])[-18:]:
+        for msg in (payload.get("messages") or [])[-40:]:
             if not isinstance(msg, dict):
                 continue
             role = "model" if msg.get("role") == "model" else "user"
@@ -200,7 +336,16 @@ class AdvDevHandler(http.server.SimpleHTTPRequestHandler):
                         self._send_json(400, {"error": "Nenhuma mensagem para registrar."})
                         return
                     stored = existing["messages"]
-                conv = upsert_conv(conn, sid, stored, {"status": "completed"})
+                finish_fields: dict = {"status": "completed"}
+                for msg in reversed(stored):
+                    if msg.get("role") != "model":
+                        continue
+                    ext = extract_fields_from_text(str(msg.get("text") or ""))
+                    if ext:
+                        finish_fields.update(ext)
+                        if len(ext) >= 3:
+                            break
+                conv = upsert_conv(conn, sid, stored, finish_fields)
                 notified = bool(conv.get("notified_at"))
                 if not notified:
                     notified = simulate_notify(conv)
@@ -237,18 +382,18 @@ class AdvDevHandler(http.server.SimpleHTTPRequestHandler):
                 PROMPT_FILE.read_text(encoding="utf-8").strip()
                 if PROMPT_FILE.exists()
                 else "Você é Lawra, assistente virtual do escritório Charlie Fonseca Advocacia."
-            )
+            ) + build_datetime_context()
             model = os.environ.get("GEMINI_MODEL", DEFAULT_MODEL).strip() or DEFAULT_MODEL
             url = (
                 f"https://generativelanguage.googleapis.com/v1beta/models/"
                 f"{urllib.parse.quote(model)}:generateContent?key={urllib.parse.quote(api_key)}"
             )
-            contents = [{"role": m["role"], "parts": [{"text": m["text"]}]} for m in stored[-12:]]
+            contents = [{"role": m["role"], "parts": [{"text": m["text"]}]} for m in stored[-24:]]
             body = json.dumps(
                 {
                     "system_instruction": {"parts": [{"text": system_prompt}]},
                     "contents": contents,
-                    "generationConfig": {"temperature": 0.4, "maxOutputTokens": 900},
+                    "generationConfig": {"temperature": 0.4, "maxOutputTokens": 2048},
                 }
             ).encode("utf-8")
 
@@ -269,28 +414,17 @@ class AdvDevHandler(http.server.SimpleHTTPRequestHandler):
                 self._send_json(502, {"error": "Resposta vazia do modelo."})
                 return
 
-            completed = False
-            fields: dict = {}
-            clean_reply = raw_reply
-            m = COMPLETE_RE.search(raw_reply)
-            if m:
-                clean_reply = COMPLETE_RE.sub("", raw_reply).strip()
-                try:
-                    parsed_meta = json.loads(m.group(1))
-                    if isinstance(parsed_meta, dict):
-                        completed = True
-                        fields = {
-                            "status": "completed",
-                            "client_name": str(parsed_meta.get("client_name") or "").strip(),
-                            "contacts": str(parsed_meta.get("contacts") or "").strip(),
-                            "location": str(parsed_meta.get("location") or "").strip(),
-                            "area_of_law": str(parsed_meta.get("area_of_law") or "").strip(),
-                            "responsible_attorney": str(parsed_meta.get("responsible_attorney") or "Charlie Fonseca").strip(),
-                            "case_summary": str(parsed_meta.get("case_summary") or "").strip(),
-                            "viability_assessment": str(parsed_meta.get("viability_assessment") or "").strip(),
-                        }
-                except json.JSONDecodeError:
-                    pass
+            completed, clean_reply, fields = parse_completion_marker(raw_reply)
+            if not fields:
+                implicit = detect_implicit_completion(stored, clean_reply)
+                if implicit is not None:
+                    completed = True
+                    fields = implicit
+                elif completed:
+                    fallback_ext = extract_fields_from_text(clean_reply)
+                    if fallback_ext:
+                        fields.update(fallback_ext)
+                    fields["status"] = "completed"
 
             stored.append({"role": "model", "text": clean_reply, "ts": utc_now()})
             conv = upsert_conv(conn, sid, stored, fields)
@@ -305,7 +439,6 @@ class AdvDevHandler(http.server.SimpleHTTPRequestHandler):
                 {
                     "configured": True,
                     "session_id": sid,
-                    "model": model,
                     "reply": clean_reply,
                     "completed": completed,
                     "notified": notified,

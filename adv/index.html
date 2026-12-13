@@ -221,13 +221,13 @@
           <span class="section-kicker">03 // ASSISTENTE VIRTUAL COM IA</span>
           <h2 class="section-title">Converse com a Lawra AI</h2>
           <p>
-            A <strong>Lawra</strong> é nossa assistente virtual alimentada por modelo de linguagem (<strong>Gemini 3 Flash</strong>) para tirar dúvidas gerais de atendimento, compreender sua demanda e encaminhar seu caso ao escritório.
+            A <strong>Lawra</strong> é nossa assistente virtual com inteligência artificial para tirar dúvidas gerais de atendimento, compreender sua demanda e encaminhar seu caso ao escritório.
           </p>
 
           <div class="lawra-portrait-card">
             <img src="/assets/lawra.png" alt="Ilustração da assistente virtual Lawra AI" class="lawra-img" width="220" height="220" loading="lazy">
             <p class="lawra-disclaimer">
-              <strong>Aviso Ético (OAB):</strong> Atendimento informativo inicial assistido por IA. Não constitui parecer jurídico nem substitui consulta formal com advogado.
+              <strong>Aviso Ético:</strong> Atendimento informativo inicial assistido por IA. Não constitui parecer jurídico nem substitui consulta formal com advogado.
             </p>
           </div>
         </div>
@@ -236,9 +236,12 @@
           <div class="lawra-topbar">
             <div class="lawra-status">
               <span class="status-dot" aria-hidden="true"></span>
-              <span>Lawra AI · Gemini 3 Flash</span>
+              <span>Lawra AI<span class="lawra-status-extra"> · Atendimento Inicial</span></span>
             </div>
-            <button type="button" class="lawra-reset-btn" id="lawra-reset">Nova conversa</button>
+            <div class="lawra-topbar-actions">
+              <a href="/lawra/" class="lawra-expand-btn">Tela cheia ↗</a>
+              <button type="button" class="lawra-reset-btn" id="lawra-reset">Nova conversa</button>
+            </div>
           </div>
 
           <div class="lawra-messages" id="lawra-messages"></div>
@@ -324,6 +327,7 @@
       <div class="footer-links">
         <a href="https://charliefonseca.com.br/">← Hub</a>
         <a href="https://dev.charliefonseca.com.br/">Tecnologia &amp; IA</a>
+        <a href="/lawra/">Lawra AI</a>
         <a href="/blog/">Blog</a>
         <a href="/link-na-bio/">Link na Bio</a>
         <a href="/politica-de-privacidade/">Privacidade</a>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Lawra AI — Assistente Virtual | Charlie Fonseca Advocacia</title>
+  <meta name="description" content="Converse diretamente com a Lawra AI, assistente virtual de atendimento inicial do escritório Charlie Fonseca Advocacia (OAB/SE 8.594).">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://adv.charliefonseca.com.br/lawra/">
+  <link rel="icon" href="/assets/favicon.png">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:title" content="Lawra AI — Assistente Virtual | Charlie Fonseca Advocacia">
+  <meta property="og:description" content="Atendimento jurídico inicial com a Lawra AI — Charlie Fonseca Advocacia (OAB/SE 8.594).">
+  <meta property="og:url" content="https://adv.charliefonseca.com.br/lawra/">
+  <meta property="og:image" content="https://adv.charliefonseca.com.br/assets/lawra.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('charlie_theme');
+        var prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+        var theme = (saved === 'light' || saved === 'dark') ? saved : (prefersLight ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (_e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+</head>
+<body class="lawra-page">
+  <header class="lawra-page-header">
+    <div class="lawra-page-header-inner">
+      <div class="lawra-page-brand">
+        <img src="/assets/lawra.png" alt="Lawra AI" class="lawra-page-avatar" width="36" height="36">
+        <div>
+          <h1 class="lawra-page-title">Lawra AI</h1>
+          <span class="lawra-page-sub">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span>OAB/SE 8.594<span class="lawra-status-extra"> · Atendimento Inicial</span></span>
+          </span>
+        </div>
+      </div>
+
+      <div class="lawra-topbar-actions">
+        <button type="button" class="lawra-reset-btn" id="lawra-reset">Nova conversa</button>
+        <button type="button" class="theme-icon-btn" id="theme-toggle" aria-label="Alternar modo claro e escuro" aria-pressed="false" title="Modo Claro / Escuro">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <a href="/" class="bridge-pill">← Site</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="lawra-page-main">
+    <section class="lawra-widget" id="lawra-widget" aria-live="polite" aria-label="Chat com a Lawra AI">
+      <div class="lawra-messages" id="lawra-messages"></div>
+      <div class="lawra-controls" id="lawra-controls"></div>
+      <p class="lawra-page-note">Atendimento inicial informativo assistido por IA · Não substitui consulta jurídica formal.</p>
+    </section>
+  </main>
+
+  <script src="/js/lawra.js" defer></script>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

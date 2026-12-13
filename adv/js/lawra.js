@@ -49,22 +49,179 @@
       .replace(/&/g, '&amp;')
       .replace(/</g, '&lt;')
       .replace(/>/g, '&gt;')
-      .replace(/"/g, '&quot;');
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&#39;');
 
-  function formatReplyHtml(text) {
-    const safe = esc(text)
-      .replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
-      .replace(/`([^`]+)`/g, '<code>$1</code>');
-    return safe
-      .split(/\n{2,}/)
-      .map((block) => {
-        const lines = block.split('\n');
-        if (lines.every((l) => /^[-*]\s+/.test(l.trim()))) {
-          return '<ul>' + lines.map((l) => `<li>${l.trim().slice(2)}</li>`).join('') + '</ul>';
+  function sanitizeHref(rawUrl) {
+    const decoded = String(rawUrl || '')
+      .replace(/&amp;/g, '&')
+      .trim();
+    if (!/^(?:https?:\/\/|mailto:)/i.test(decoded)) {
+      return null;
+    }
+    return esc(decoded);
+  }
+
+  function renderInlineMarkdown(rawText) {
+    const tokens = [];
+    const stash = (html) => {
+      const idx = tokens.length;
+      tokens.push(html);
+      return `\u0000LWT${idx}\u0000`;
+    };
+
+    let text = esc(rawText);
+
+    // 1. Protect inline code first
+    text = text.replace(/`([^`\n]+)`/g, (_m, code) => stash(`<code>${code}</code>`));
+
+    // 2. Markdown links [label](url)
+    text = text.replace(/\[([^\]\n]+)\]\(([^)\s]+)\)/g, (_m, label, url) => {
+      const safeHref = sanitizeHref(url);
+      if (!safeHref) return label;
+      const styledLabel = applyEmphasis(label);
+      return stash(`<a href="${safeHref}" target="_blank" rel="noopener noreferrer">${styledLabel}</a>`);
+    });
+
+    // 3. Bare URLs (http/https) avoiding trailing punctuation and HTML entities
+    text = text.replace(/(https?:\/\/[^\s<>"']+)/gi, (match) => {
+      let url = match;
+      let trailing = '';
+      while (/[.,;:!?)]$/.test(url)) {
+        if (url.endsWith(')') && (url.match(/\(/g) || []).length >= (url.match(/\)/g) || []).length) {
+          break;
         }
-        return `<p>${lines.join('<br>')}</p>`;
-      })
-      .join('');
+        trailing = url.slice(-1) + trailing;
+        url = url.slice(0, -1);
+      }
+      const safeHref = sanitizeHref(url);
+      if (!safeHref) return match;
+      return stash(`<a href="${safeHref}" target="_blank" rel="noopener noreferrer">${url}</a>`) + trailing;
+    });
+
+    text = applyEmphasis(text);
+
+    return text.replace(/\u0000LWT(\d+)\u0000/g, (_m, idx) => tokens[Number(idx)] || '');
+  }
+
+  function applyEmphasis(text) {
+    return text
+      .replace(/\*\*\*([^*\n]+)\*\*\*/g, '<strong><em>$1</em></strong>')
+      .replace(/\*\*([^*\n]+)\*\*/g, '<strong>$1</strong>')
+      .replace(/__([^_\n]+)__/g, '<strong>$1</strong>')
+      .replace(/~~([^~\n]+)~~/g, '<del>$1</del>')
+      .replace(/\*([^*\n]+)\*/g, '<em>$1</em>')
+      .replace(/(^|[^\w/:])_([^_\n]+)_(?!\w)/g, '$1<em>$2</em>');
+  }
+
+  function renderMarkdown(rawText) {
+    const normalized = String(rawText || '').replace(/\r\n?/g, '\n');
+    const lines = normalized.split('\n');
+    const out = [];
+
+    let i = 0;
+    while (i < lines.length) {
+      const line = lines[i];
+      const trimmed = line.trim();
+
+      if (trimmed === '') {
+        i++;
+        continue;
+      }
+
+      // Fenced code block ```
+      if (/^```/.test(trimmed)) {
+        const codeLines = [];
+        i++;
+        while (i < lines.length && !/^```/.test(lines[i].trim())) {
+          codeLines.push(esc(lines[i]));
+          i++;
+        }
+        if (i < lines.length && /^```/.test(lines[i].trim())) {
+          i++;
+        }
+        out.push(`<pre><code>${codeLines.join('\n')}</code></pre>`);
+        continue;
+      }
+
+      // Horizontal rule
+      if (/^(?:---+|\*\*\*+|___+)$/.test(trimmed)) {
+        out.push('<hr>');
+        i++;
+        continue;
+      }
+
+      // Headings (# to ####)
+      const hMatch = trimmed.match(/^(#{1,4})\s+(.+)$/);
+      if (hMatch) {
+        const tag = hMatch[1].length <= 2 ? 'h3' : 'h4';
+        out.push(`<${tag}>${renderInlineMarkdown(hMatch[2])}</${tag}>`);
+        i++;
+        continue;
+      }
+
+      // Blockquote (> )
+      if (/^>\s?/.test(trimmed)) {
+        const quoteLines = [];
+        while (i < lines.length && /^>\s?/.test(lines[i].trim())) {
+          quoteLines.push(renderInlineMarkdown(lines[i].trim().replace(/^>\s?/, '')));
+          i++;
+        }
+        out.push(`<blockquote>${quoteLines.join('<br>')}</blockquote>`);
+        continue;
+      }
+
+      // Unordered list (- , * , • )
+      if (/^(?:[-*•])\s+/.test(trimmed)) {
+        const items = [];
+        while (i < lines.length && /^(?:[-*•])\s+/.test(lines[i].trim())) {
+          items.push(`<li>${renderInlineMarkdown(lines[i].trim().replace(/^(?:[-*•])\s+/, ''))}</li>`);
+          i++;
+        }
+        out.push(`<ul>${items.join('')}</ul>`);
+        continue;
+      }
+
+      // Ordered list (1. , 1) )
+      if (/^\d+[.)]\s+/.test(trimmed)) {
+        const items = [];
+        while (i < lines.length && /^\d+[.)]\s+/.test(lines[i].trim())) {
+          items.push(`<li>${renderInlineMarkdown(lines[i].trim().replace(/^\d+[.)]\s+/, ''))}</li>`);
+          i++;
+        }
+        out.push(`<ol>${items.join('')}</ol>`);
+        continue;
+      }
+
+      // Paragraph until next blank line or block-level syntax
+      const paraLines = [];
+      while (i < lines.length) {
+        const cur = lines[i].trim();
+        if (
+          cur === '' ||
+          /^```/.test(cur) ||
+          /^(?:---+|\*\*\*+|___+)$/.test(cur) ||
+          /^#{1,4}\s+/.test(cur) ||
+          /^>\s?/.test(cur) ||
+          /^(?:[-*•])\s+/.test(cur) ||
+          /^\d+[.)]\s+/.test(cur)
+        ) {
+          break;
+        }
+        paraLines.push(renderInlineMarkdown(lines[i].trimEnd()));
+        i++;
+      }
+      out.push(`<p>${paraLines.join('<br>')}</p>`);
+    }
+
+    return out.join('');
+  }
+
+  function scrollMessagesToBottom(smooth) {
+    messagesEl.scrollTo({
+      top: messagesEl.scrollHeight,
+      behavior: smooth ? 'smooth' : 'auto'
+    });
   }
 
   function appendMessage(text, role) {
@@ -73,10 +230,10 @@
     if (role === 'user') {
       div.textContent = text;
     } else {
-      div.innerHTML = formatReplyHtml(text);
+      div.innerHTML = renderMarkdown(text);
     }
     messagesEl.appendChild(div);
-    messagesEl.scrollTop = messagesEl.scrollHeight;
+    scrollMessagesToBottom(false);
     return div;
   }
 
@@ -85,7 +242,7 @@
     div.className = 'msg msg--bot msg--typing';
     div.innerHTML = '<span></span><span></span><span></span>';
     messagesEl.appendChild(div);
-    messagesEl.scrollTop = messagesEl.scrollHeight;
+    scrollMessagesToBottom(false);
     return div;
   }
 
@@ -123,15 +280,15 @@
     const subjectInput = document.getElementById('adv-subject');
     const messageInput = document.getElementById('adv-message');
     const contactSection = document.getElementById('contato');
-    if (subjectInput && messageInput) {
+    if (subjectInput && messageInput && contactSection) {
       subjectInput.value = 'Atendimento inicial — Lawra AI';
       messageInput.value = userTurns.length
         ? `Resumo da conversa com a Lawra AI:\n\n${userTurns.join('\n')}`
         : 'Gostaria de agendar atendimento jurídico virtual.';
-    }
-    if (contactSection) {
       contactSection.scrollIntoView({ behavior: 'smooth' });
+      return;
     }
+    window.location.href = '/#contato';
   }
 
   async function finishConversation() {
@@ -186,7 +343,7 @@
         ${STARTERS.map((s) => `<button type="button" class="choice-btn" data-starter="${esc(s)}">${esc(s)}</button>`).join('')}
       </div>
       <form class="lawra-chat-form" id="lawra-chat-form">
-        <textarea id="lawra-input" rows="2" placeholder="Escreva sua dúvida ou descreva brevemente seu caso..." required></textarea>
+        <textarea id="lawra-input" rows="2" placeholder="Descreva sua dúvida ou seu caso..." required></textarea>
         <button type="submit" class="btn btn--primary btn--small" id="lawra-send-btn">Enviar</button>
       </form>
       <div class="lawra-actions-row">
@@ -201,12 +358,21 @@
       btn.addEventListener('click', () => {
         const startersEl = document.getElementById('lawra-starters');
         if (startersEl) startersEl.hidden = true;
+        scrollMessagesToBottom(true);
         sendMessage(btn.dataset.starter);
       });
     });
 
     const input = document.getElementById('lawra-input');
     const form = document.getElementById('lawra-chat-form');
+
+    function autoResizeInput() {
+      input.style.height = 'auto';
+      const next = Math.min(Math.max(input.scrollHeight, 44), 120);
+      input.style.height = `${next}px`;
+    }
+
+    input.addEventListener('input', autoResizeInput);
 
     input.addEventListener('keydown', (event) => {
       if (event.key === 'Enter' && !event.shiftKey) {
@@ -220,8 +386,10 @@
       const text = input.value.trim();
       if (!text) return;
       input.value = '';
+      input.style.height = '44px';
       const startersEl = document.getElementById('lawra-starters');
       if (startersEl) startersEl.hidden = true;
+      scrollMessagesToBottom(true);
       sendMessage(text);
     });
 
@@ -279,7 +447,7 @@
         }
       } else if (resp.status === 503 || resp.status === 404 || resp.status === 501) {
         appendMessage(
-          'O atendimento automático por IA está aguardando ativação da chave Gemini no servidor. Você já pode continuar pelo **WhatsApp (79) 99970-9489** ou clicar em **Formulário** abaixo.',
+          'O atendimento automático por IA está temporariamente indisponível no servidor. Você já pode continuar pelo **WhatsApp (79) 99970-9489** ou clicar em **Formulário** abaixo.',
           'model'
         );
       } else {
@@ -300,7 +468,9 @@
       if (sendBtn) sendBtn.disabled = false;
       if (input) {
         input.disabled = false;
-        input.focus();
+        if (window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
+          input.focus();
+        }
       }
     }
   }
@@ -328,5 +498,6 @@
   }
 
   window.LAWRA_CONFIG = LAWRA_CONFIG;
+  window.LAWRA_RENDER_MARKDOWN = renderMarkdown;
   initLawra();
 })();
