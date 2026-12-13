@@ -1,0 +1,9 @@
+# Charlie Fonseca — Hub Profissional
+
+> Hub minimalista integrando as duas frentes profissionais de Charlie Fonseca: Tecnologia & Inteligência Artificial e Advocacia & Consultoria Virtual.
+
+## Portais
+
+- [Tecnologia, Ciência de Dados & IA](https://dev.charliefonseca.com.br/): Portfólio técnico, pesquisa em IA (PROCC/UFS), projetos com LLMs locais (AtaRI, AssessorAI), Visão Computacional (HelpU, Di2Win Inspect) e publicações científicas.
+- [Advocacia & Consultoria Jurídica](https://adv.charliefonseca.com.br/): Escritório virtual (OAB/SE 8.594) em Direito Imobiliário, Condominial, Cível, do Consumidor e Tributário, triagem Lawra AI e artigos jurídicos.
+- [Blog Jurídico](https://adv.charliefonseca.com.br/blog/): Artigos sobre Direito Imobiliário e Condominial.

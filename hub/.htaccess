@@ -1,0 +1,35 @@
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+RewriteEngine On
+
+# Force HTTPS and canonical apex domain (without www)
+RewriteCond %{HTTPS} !=on [OR]
+RewriteCond %{HTTP_HOST} ^www\.charliefonseca\.com\.br$ [NC]
+RewriteRule ^ https://charliefonseca.com.br%{REQUEST_URI} [R=301,L]
+
+# 301 Permanent Redirects for all 12 legacy WordPress blog posts -> adv.charliefonseca.com.br
+RewriteRule ^(convencao-e-regimento-do-condominio-o-que-sao-e-como-fazer|direito-condominial-tudo-o-que-voce-precisa-saber|quais-os-poderes-do-sindico|assembleia-do-condominio-guia-completo|gestao-da-taxa-de-condominio-orientacoes-e-insights|taxa-de-condominio-como-ela-afeta-o-seu-bolso|o-que-fazer-se-o-seu-imovel-for-antes-do-prazo|imovel-comprado-na-planta-atraso-na-entrega|como-evitar-problemas-na-compra-de-imoveis-na-planta|locacao-residencial-direitos-e-deveres|por-que-contratar-uma-assessoria-juridica-para-seu-condominio|terra-de-ninguem-a-existencia-da-res-nullius-no-direito-imobiliario-brasileiro)/?$ https://adv.charliefonseca.com.br/$1/ [R=301,L]
+
+# 301 Permanent Redirects for legacy WordPress pages & taxonomies
+RewriteRule ^blog(/.*)?$ https://adv.charliefonseca.com.br/blog/ [R=301,L]
+RewriteRule ^link-na-bio/?$ https://adv.charliefonseca.com.br/link-na-bio/ [R=301,L]
+RewriteRule ^politica-de-privacidade/?$ https://adv.charliefonseca.com.br/politica-de-privacidade/ [R=301,L]
+RewriteRule ^(agendamento|fale-conosco|pagina-exemplo)/?$ https://adv.charliefonseca.com.br/#contato [R=301,L,NE]
+RewriteRule ^(category|tag|author|feed|wp-content)(/.*)?$ https://adv.charliefonseca.com.br/blog/ [R=301,L]
+</IfModule>
+
+<IfModule mod_headers.c>
+Header set X-Content-Type-Options "nosniff"
+Header set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+<IfModule mod_expires.c>
+ExpiresActive On
+ExpiresByType text/css "access plus 1 month"
+ExpiresByType application/javascript "access plus 1 month"
+ExpiresByType image/jpeg "access plus 1 year"
+ExpiresByType image/png "access plus 1 year"
+ExpiresByType image/webp "access plus 1 year"
+ExpiresByType image/x-icon "access plus 1 year"
+</IfModule>

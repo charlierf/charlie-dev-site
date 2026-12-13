@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Painel Lawra AI | Charlie Fonseca Advocacia</title>
+  <meta name="description" content="Painel administrativo simplificado para acompanhamento de atendimentos da Lawra AI.">
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="canonical" href="https://adv.charliefonseca.com.br/admin/">
+  <link rel="icon" href="/assets/favicon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/admin/admin.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('charlie_theme');
+        var prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+        var theme = (saved === 'light' || saved === 'dark') ? saved : (prefersLight ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (_e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/admin/" class="brand">
+        <img src="/assets/logo-adv.png" alt="Charlie Fonseca Advocacia" class="brand-logo" width="145" height="38">
+      </a>
+
+      <div class="header-actions">
+        <button type="button" class="btn btn--ghost btn--small" id="admin-test-email-btn" hidden>Testar E-mail</button>
+        <button type="button" class="btn btn--ghost btn--small" id="admin-refresh-btn" hidden>Atualizar</button>
+        <button type="button" class="theme-icon-btn" id="theme-toggle" aria-label="Alternar modo claro e escuro" aria-pressed="false" title="Modo Claro / Escuro">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+        <a href="/" class="bridge-pill">← Voltar ao Site</a>
+        <button type="button" class="btn btn--ghost btn--small" id="admin-logout-btn" hidden>Sair</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container admin-main">
+    <!-- Login View -->
+    <section class="admin-login-shell" id="admin-login-view" hidden>
+      <div class="card admin-login-card">
+        <span class="section-kicker">ÁREA RESTRITA // LAWRA AI</span>
+        <h1>Painel de Atendimentos</h1>
+        <p class="admin-muted" id="admin-login-subtitle">Informe a senha de administração para visualizar e gerenciar as conversas registradas.</p>
+
+        <form id="admin-login-form" class="admin-login-form">
+          <div class="field">
+            <label for="admin-password">Senha de acesso</label>
+            <input id="admin-password" type="password" autocomplete="current-password" placeholder="••••••••" required>
+          </div>
+          <button type="submit" class="btn btn--primary btn--full" id="admin-login-submit">Entrar no Painel</button>
+          <p class="form-status form-status--err" id="admin-login-error" role="alert" hidden></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Dashboard View -->
+    <section class="admin-dashboard" id="admin-dashboard-view" hidden>
+      <div id="admin-global-toast" class="admin-toast admin-toast--global" role="status" aria-live="polite" hidden></div>
+      <div class="kpi-strip" id="admin-kpis">
+        <div class="card kpi-card"><span>Total</span><strong id="kpi-total">0</strong></div>
+        <div class="card kpi-card"><span>Concluídas</span><strong id="kpi-completed">0</strong></div>
+        <div class="card kpi-card"><span>Em andamento</span><strong id="kpi-active">0</strong></div>
+        <div class="card kpi-card"><span>Arquivadas</span><strong id="kpi-archived">0</strong></div>
+      </div>
+
+      <div class="admin-workspace">
+        <aside class="card admin-sidebar">
+          <div class="admin-filters">
+            <input type="search" id="admin-search" placeholder="Buscar por nome, área ou texto..." aria-label="Buscar conversas">
+            <div class="filter-bar" id="admin-status-filters" role="group" aria-label="Filtrar por status">
+              <button type="button" class="filter-btn is-active" data-status="all">Todas</button>
+              <button type="button" class="filter-btn" data-status="completed">Concluídas</button>
+              <button type="button" class="filter-btn" data-status="active">Ativas</button>
+              <button type="button" class="filter-btn" data-status="archived">Arquivadas</button>
+            </div>
+          </div>
+
+          <div class="conv-list" id="conv-list"></div>
+        </aside>
+
+        <section class="card admin-detail" id="admin-detail" aria-live="polite">
+          <p class="admin-empty">Selecione uma conversa à esquerda para visualizar os detalhes.</p>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <script src="/admin/admin.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,334 @@
+[hidden] {
+  display: none !important;
+}
+
+.admin-main {
+  padding: 2rem 0 3.5rem;
+}
+
+.admin-login-shell {
+  min-height: 70dvh;
+  display: grid;
+  place-items: center;
+}
+
+.admin-login-card {
+  width: min(440px, 100%);
+  padding: 2rem;
+}
+
+.admin-login-card h1 {
+  margin: 0.25rem 0 0.5rem;
+  font-family: var(--font-display);
+  font-size: 2rem;
+}
+
+.admin-muted {
+  color: var(--text-muted);
+  font-size: 0.92rem;
+  margin-bottom: 1.5rem;
+}
+
+.admin-login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.kpi-card {
+  padding: 1.1rem 1.25rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.kpi-card span {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.kpi-card strong {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  line-height: 1.05;
+}
+
+.admin-workspace {
+  display: grid;
+  grid-template-columns: 360px 1fr;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.admin-sidebar {
+  padding: 1.1rem;
+}
+
+.admin-filters input[type="search"] {
+  width: 100%;
+  padding: 0.65rem 0.85rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: rgba(9, 6, 7, 0.85);
+  color: var(--text);
+  font-family: var(--font-sans);
+  font-size: 0.9rem;
+  margin-bottom: 0.85rem;
+}
+
+[data-theme="light"] .admin-filters input[type="search"] {
+  background: #ffffff;
+  color: #1c1012;
+}
+
+.admin-filters .filter-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-bottom: 0.9rem;
+}
+
+.admin-filters .filter-btn {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-muted);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  padding: 0.35rem 0.68rem;
+  border-radius: 999px;
+  cursor: pointer;
+}
+
+.admin-filters .filter-btn.is-active {
+  background: var(--fire);
+  border-color: var(--fire-bright);
+  color: #ffffff;
+}
+
+.conv-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  max-height: 62dvh;
+  overflow-y: auto;
+}
+
+.conv-item {
+  width: 100%;
+  text-align: left;
+  padding: 0.85rem 0.95rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.02);
+  color: var(--text);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+[data-theme="light"] .conv-item {
+  background: #faf6f6;
+}
+
+.conv-item:hover,
+.conv-item.is-selected {
+  border-color: var(--fire-bright);
+  background: var(--fire-soft);
+}
+
+.conv-item-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.25rem;
+}
+
+.conv-item-title {
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+
+.conv-badge {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  padding: 0.18rem 0.5rem;
+  border-radius: 999px;
+  text-transform: uppercase;
+}
+
+.conv-badge--completed {
+  background: rgba(16, 185, 129, 0.16);
+  color: #34d399;
+}
+
+.conv-badge--active {
+  background: rgba(245, 158, 11, 0.16);
+  color: #fbbf24;
+}
+
+.conv-badge--archived {
+  background: rgba(148, 163, 184, 0.16);
+  color: #94a3b8;
+}
+
+[data-theme="light"] .conv-badge--completed { color: #065f46; }
+[data-theme="light"] .conv-badge--active { color: #92400e; }
+[data-theme="light"] .conv-badge--archived { color: #475569; }
+
+.conv-item-meta {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  color: var(--text-muted);
+}
+
+.admin-detail {
+  padding: 1.5rem;
+}
+
+.admin-empty {
+  color: var(--text-muted);
+  text-align: center;
+  padding: 3rem 1rem;
+}
+
+.detail-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.detail-header h2 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 1.85rem;
+}
+
+.detail-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.intake-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.75rem 1.25rem;
+  margin: 1.2rem 0;
+  padding: 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.02);
+}
+
+[data-theme="light"] .intake-grid {
+  background: #faf6f6;
+}
+
+.intake-field span {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  color: var(--fire-bright);
+}
+
+.intake-field p {
+  margin: 0.15rem 0 0;
+  font-size: 0.9rem;
+}
+
+.intake-field--full {
+  grid-column: 1 / -1;
+}
+
+.transcript-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+}
+
+.transcript-msg {
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  font-size: 0.9rem;
+}
+
+.transcript-msg--user {
+  background: rgba(204, 0, 0, 0.14);
+}
+
+[data-theme="light"] .transcript-msg--user {
+  background: rgba(184, 0, 0, 0.06);
+}
+
+.transcript-msg-head {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  margin-bottom: 0.3rem;
+}
+
+.admin-toast {
+  margin-top: 0.85rem;
+  font-size: 0.85rem;
+  color: var(--fire-bright);
+}
+
+.admin-toast--global {
+  margin: 0 0 1rem;
+  padding: 0.7rem 0.95rem;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: rgba(255, 255, 255, 0.03);
+}
+
+[data-theme="light"] .admin-toast--global {
+  background: #faf6f6;
+}
+
+.admin-toast--global.is-ok {
+  border-color: rgba(16, 185, 129, 0.45);
+  background: rgba(16, 185, 129, 0.12);
+  color: #34d399;
+}
+
+[data-theme="light"] .admin-toast--global.is-ok {
+  color: #065f46;
+}
+
+.admin-toast--global.is-err {
+  border-color: rgba(239, 68, 68, 0.45);
+  background: rgba(239, 68, 68, 0.12);
+  color: #fca5a5;
+}
+
+[data-theme="light"] .admin-toast--global.is-err {
+  color: #991b1b;
+}
+
+@media (max-width: 960px) {
+  .kpi-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .admin-workspace {
+    grid-template-columns: 1fr;
+  }
+  .intake-grid {
+    grid-template-columns: 1fr;
+  }
+}

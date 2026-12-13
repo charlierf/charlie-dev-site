@@ -1,34 +1,16 @@
 {
-  "name": "charlie-dev-site",
-  "version": "1.0.0",
+  "name": "charlie-fonseca-presence",
+  "version": "2.0.0",
   "private": true,
-  "dependencies": {
-    "charlie-dev-site": "file:",
-    "i18next": "^24.2.3",
-    "i18next-browser-languagedetector": "^8.0.4",
-    "react": "^18.0.0",
-    "react-dom": "^18.0.0",
-    "react-i18next": "^15.4.1",
-    "react-icons": "^5.5.0",
-    "react-router-dom": "^6.0.0",
-    "react-scripts": "5.0.0"
-  },
+  "description": "Unified professional presence for Charlie Fonseca: Hub (Gelo & Fogo), Tech/AI (dev), and Law/Blog (adv).",
   "scripts": {
-    "start": "react-scripts start",
-    "build": "react-scripts build",
-    "test": "react-scripts test",
-    "eject": "react-scripts eject"
-  },
-  "browserslist": {
-    "production": [
-      ">0.2%",
-      "not dead",
-      "not op_mini all"
-    ],
-    "development": [
-      "last 1 chrome version",
-      "last 1 firefox version",
-      "last 1 safari version"
-    ]
+    "extract:assets": "python3 scripts/extract_wp_assets.py",
+    "import:posts": "python3 scripts/import_wp_posts.py",
+    "build:blog": "python3 scripts/build_blog.py",
+    "verify": "python3 scripts/verify_sites.py",
+    "serve:hub": "python3 -m http.server 8080 --directory hub",
+    "serve:dev": "python3 -m http.server 8081 --directory dev",
+    "serve:adv": "python3 -m http.server 8082 --directory adv",
+    "serve:adv:ai": "python3 scripts/serve_adv_dev.py"
   }
 }

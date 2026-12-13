@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Links | Charlie Fonseca — Advocacia e Consultoria</title>
+  <meta name="description" content="Links rápidos de atendimento virtual, triagem Lawra AI, artigos jurídicos e canais de contato — Charlie Fonseca Advocacia (OAB/SE 8.594).">
+  <link rel="canonical" href="https://adv.charliefonseca.com.br/link-na-bio/">
+  <link rel="icon" href="/assets/favicon.png">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('charlie_theme');
+        var prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+        var theme = (saved === 'light' || saved === 'dark') ? saved : (prefersLight ? 'light' : 'dark');
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (_e) {
+        document.documentElement.setAttribute('data-theme', 'light');
+      }
+    })();
+  </script>
+  <style>
+    .bio-shell {
+      position: relative;
+      min-height: 100dvh;
+      display: grid;
+      place-items: center;
+      padding: 2.5rem 1.25rem;
+      background: radial-gradient(circle at 50% 15%, rgba(204, 0, 0, 0.2), var(--bg) 60%);
+    }
+    .bio-theme-pos {
+      position: fixed;
+      top: 1rem;
+      right: 1rem;
+      z-index: 20;
+    }
+    .bio-card {
+      width: min(480px, 100%);
+      padding: 2rem 1.5rem;
+      border-radius: 18px;
+      border: 1px solid var(--border-strong);
+      background: rgba(15, 8, 10, 0.9);
+      text-align: center;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+    }
+    [data-theme="light"] .bio-card {
+      background: #ffffff;
+      box-shadow: 0 20px 50px rgba(28, 16, 18, 0.12);
+    }
+    .bio-avatar {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--fire-bright);
+      margin-bottom: 0.9rem;
+    }
+    .bio-title {
+      margin: 0;
+      font-family: var(--font-display);
+      font-size: 2rem;
+    }
+    .bio-sub {
+      margin: 0.35rem 0 1.65rem;
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      color: var(--fire-bright);
+    }
+    .bio-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+    .bio-stack .btn {
+      width: 100%;
+    }
+  </style>
+</head>
+<body>
+  <button type="button" class="theme-icon-btn bio-theme-pos" id="theme-toggle" aria-label="Alternar modo claro e escuro" aria-pressed="false" title="Modo Claro / Escuro">
+    <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+    <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+  </button>
+  <main class="bio-shell">
+    <section class="bio-card" aria-label="Links principais">
+      <img src="/assets/charlie-adv.jpg" alt="Charlie Fonseca" class="bio-avatar" width="96" height="96">
+      <h1 class="bio-title">Charlie Fonseca</h1>
+      <p class="bio-sub">ADVOCACIA VIRTUAL · OAB/SE 8.594</p>
+
+      <div class="bio-stack">
+        <a href="/#lawra" class="btn btn--primary">Triagem Inicial com Lawra AI</a>
+        <a href="https://wa.me/5579999709489" target="_blank" rel="noopener noreferrer" class="btn btn--ghost">Conversar pelo WhatsApp</a>
+        <a href="/blog/" class="btn btn--ghost">Artigos Jurídicos (Blog)</a>
+        <a href="/#areas" class="btn btn--ghost">Áreas de Atuação</a>
+        <a href="/#contato" class="btn btn--ghost">Formulário de Contato</a>
+        <a href="https://charliefonseca.com.br/" class="btn btn--ghost">Hub Principal (Direito &amp; Tecnologia)</a>
+      </div>
+    </section>
+  </main>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>

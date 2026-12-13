@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Charlie Fonseca — Pesquisador e Desenvolvedor em IA &amp; Ciência de Dados</title>
+  <meta name="description" content="Portfólio técnico e acadêmico de Charlie Fonseca: Mestrando em Computação Inteligente (PROCC/UFS), Cientista de Dados P&D, LLMs Locais, RAG, Visão Computacional e 3 registros de software no INPI.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://dev.charliefonseca.com.br/">
+  <link rel="icon" href="/assets/favicon.ico">
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Charlie Fonseca — Pesquisador e Desenvolvedor em IA &amp; Ciência de Dados">
+  <meta property="og:description" content="Cientista de Dados P&D e Mestrando em Computação Inteligente (PROCC/UFS). LLMs locais, sistemas multiagentes, RAG e Visão Computacional.">
+  <meta property="og:url" content="https://dev.charliefonseca.com.br/">
+  <meta property="og:image" content="https://dev.charliefonseca.com.br/assets/foto.jpg">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/css/style.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('charlie_theme');
+        var theme = (saved === 'light' || saved === 'dark') ? saved : 'dark';
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (_e) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+      }
+    })();
+  </script>
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "mainEntity": {
+      "@type": "Person",
+      "name": "Charlie Fonseca",
+      "alternateName": "Charlie Rodrigues Fonseca",
+      "url": "https://dev.charliefonseca.com.br/",
+      "image": "https://dev.charliefonseca.com.br/assets/foto.jpg",
+      "jobTitle": "Pesquisador e Desenvolvedor em Inteligência Artificial e Ciência de Dados",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "PROCC / Universidade Federal de Sergipe (UFS)"
+      },
+      "email": "mailto:dev@charliefonseca.com.br",
+      "sameAs": [
+        "https://charliefonseca.com.br/",
+        "https://adv.charliefonseca.com.br/",
+        "https://www.linkedin.com/in/charlie-fonseca",
+        "https://github.com/charlierf",
+        "https://lattes.cnpq.br/7530102373845778"
+      ]
+    }
+  }
+  </script>
+
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-H0J7KCT8HB"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-H0J7KCT8HB');
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#sobre" data-i18n="nav.skip">Pular para o conteúdo</a>
+
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand" aria-label="Charlie Fonseca — Início">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Charlie Fonseca</span>
+        <span class="brand-tag">// DEV</span>
+      </a>
+
+      <nav class="nav-links" id="nav-links" aria-label="Navegação principal">
+        <a href="#sobre" data-i18n="nav.about">Sobre</a>
+        <a href="#competencias" data-i18n="nav.skills">Competências</a>
+        <a href="#experiencia" data-i18n="nav.experience">Experiência</a>
+        <a href="#projetos" data-i18n="nav.projects">Projetos</a>
+        <a href="#publicacoes" data-i18n="nav.publications">Publicações</a>
+        <a href="#formacao" data-i18n="nav.education">Formação</a>
+        <a href="#contato" data-i18n="nav.contact">Contato</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" class="theme-icon-btn" id="theme-toggle" aria-label="Alternar modo claro e escuro" aria-pressed="false" title="Modo Claro / Escuro">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        </button>
+
+        <div class="lang-switch" role="group" aria-label="Idioma">
+          <button type="button" class="lang-btn" data-lang="pt" aria-pressed="true">PT</button>
+          <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+
+        <a href="https://charliefonseca.com.br/" class="bridge-pill" title="Voltar ao Hub">
+          <span data-i18n="nav.hub">← Hub</span>
+        </a>
+        <a href="https://adv.charliefonseca.com.br/" class="bridge-pill bridge-pill--fire" title="Advocacia Virtual">
+          <span class="fire-dot" aria-hidden="true"></span>
+          <span data-i18n="nav.law">Advocacia</span>
+        </a>
+
+        <button type="button" class="menu-toggle" id="menu-toggle" aria-expanded="false" aria-controls="mobile-drawer" aria-label="Abrir menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobile-drawer" hidden>
+      <a href="#sobre" data-i18n="nav.about">Sobre</a>
+      <a href="#competencias" data-i18n="nav.skills">Competências</a>
+      <a href="#experiencia" data-i18n="nav.experience">Experiência</a>
+      <a href="#projetos" data-i18n="nav.projects">Projetos</a>
+      <a href="#publicacoes" data-i18n="nav.publications">Publicações</a>
+      <a href="#formacao" data-i18n="nav.education">Formação</a>
+      <a href="#contato" data-i18n="nav.contact">Contato</a>
+      <div class="drawer-bridges">
+        <a href="https://charliefonseca.com.br/" data-i18n="nav.hub">← Hub</a>
+        <a href="https://adv.charliefonseca.com.br/" data-i18n="nav.law">Advocacia</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="inicio">
+      <div class="hero-grid" aria-hidden="true"></div>
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-content">
+        <span class="eyebrow" data-i18n="hero.eyebrow">CIÊNCIA DE DADOS · LLMS LOCAIS · VISÃO COMPUTACIONAL</span>
+        <h1 class="hero-title">Charlie Fonseca</h1>
+        <p class="hero-subtitle" data-i18n="hero.subtitle">
+          Pesquisador e Desenvolvedor em IA · Ciência de Dados · LLMs Locais &amp; Visão Computacional
+        </p>
+
+        <ul class="metric-strip" aria-label="Destaques">
+          <li data-i18n="hero.m1">M.Sc. em andamento · PROCC/UFS</li>
+          <li data-i18n="hero.m2">3 Registros INPI</li>
+          <li data-i18n="hero.m3">2 Artigos WTICIFES 2026</li>
+        </ul>
+
+        <div class="hero-ctas">
+          <a href="#projetos" class="btn btn--primary" data-i18n="hero.ctaProjects">Explorar Projetos</a>
+          <a href="https://lattes.cnpq.br/7530102373845778" target="_blank" rel="noopener noreferrer" class="btn btn--ghost" data-i18n="hero.ctaLattes">Currículo Lattes</a>
+          <a href="#contato" class="btn btn--ghost" data-i18n="hero.ctaContact">Contato</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section class="section" id="sobre">
+      <div class="container about-grid reveal">
+        <div class="about-photo-wrap">
+          <img src="/assets/foto.jpg" alt="Charlie Fonseca" class="about-photo" width="340" height="340" loading="lazy">
+          <div class="about-photo-frame" aria-hidden="true"></div>
+        </div>
+
+        <div class="about-copy">
+          <span class="section-kicker" data-i18n="about.kicker">01 // PERFIL</span>
+          <h2 class="section-title" data-i18n="about.title">Sobre Mim</h2>
+          <p data-i18n="about.p1"></p>
+          <p data-i18n="about.p2"></p>
+          <p data-i18n="about.p3"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Competencies -->
+    <section class="section section--alt" id="competencias">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker" data-i18n="skills.kicker">02 // STACK TÉCNICA</span>
+          <h2 class="section-title" data-i18n="skills.title">Competências &amp; Arquitetura</h2>
+        </div>
+
+        <div class="skills-grid" id="skills-grid"></div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section class="section" id="experiencia">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker" data-i18n="experience.kicker">03 // TRAJETÓRIA</span>
+          <h2 class="section-title" data-i18n="experience.title">Experiência Profissional &amp; Pesquisa</h2>
+        </div>
+
+        <div class="timeline" id="experience-timeline"></div>
+
+        <details class="earlier-roles reveal" id="earlier-roles">
+          <summary data-i18n="experience.earlierSummary">Experiências anteriores em tecnologia e anotação de dados (2019–2023)</summary>
+          <div class="earlier-list" id="earlier-list"></div>
+        </details>
+      </div>
+    </section>
+
+    <!-- Projects & INPI -->
+    <section class="section section--alt" id="projetos">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker" data-i18n="projects.kicker">04 // PORTFÓLIO &amp; PROPRIEDADE INTELECTUAL</span>
+          <h2 class="section-title" data-i18n="projects.title">Projetos &amp; Registros INPI</h2>
+        </div>
+
+        <div class="filter-bar reveal" id="project-filters" role="group" aria-label="Filtrar projetos"></div>
+
+        <div class="projects-grid" id="projects-grid"></div>
+      </div>
+    </section>
+
+    <!-- Publications & Awards -->
+    <section class="section" id="publicacoes">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker" data-i18n="publications.kicker">05 // PRODUÇÃO CIENTÍFICA</span>
+          <h2 class="section-title" data-i18n="publications.title">Publicações &amp; Reconhecimentos</h2>
+        </div>
+
+        <div class="pubs-grid" id="publications-grid"></div>
+      </div>
+    </section>
+
+    <!-- Education, Certifications & Languages -->
+    <section class="section section--alt" id="formacao">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker" data-i18n="education.kicker">06 // BASE ACADÊMICA</span>
+          <h2 class="section-title" data-i18n="education.title">Formação, Certificações &amp; Idiomas</h2>
+        </div>
+
+        <div class="edu-layout">
+          <div class="edu-col reveal">
+            <h3 class="sub-heading" data-i18n="education.academicHeading">Formação Acadêmica</h3>
+            <div class="edu-list" id="education-list"></div>
+            <figure class="edu-memory-card">
+              <img src="/assets/grad-cs.jpg" alt="Colação de grau em Ciência da Computação na UFS" loading="lazy">
+              <figcaption>Colação de Grau · Ciência da Computação (UFS, Ago/2026)</figcaption>
+            </figure>
+          </div>
+
+          <div class="edu-col reveal">
+            <h3 class="sub-heading" data-i18n="education.certsHeading">Certificações Selecionadas</h3>
+            <ul class="cert-list" id="certifications-list"></ul>
+
+            <h3 class="sub-heading sub-heading--spaced" data-i18n="education.langsHeading">Idiomas</h3>
+            <div class="langs-grid" id="languages-grid"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="section" id="contato">
+      <div class="container contact-layout reveal">
+        <div class="contact-info">
+          <span class="section-kicker" data-i18n="contact.kicker">07 // CONTATO</span>
+          <h2 class="section-title" data-i18n="contact.title">Vamos Conversar</h2>
+          <p class="contact-lead" data-i18n="contact.lead"></p>
+
+          <ul class="contact-links">
+            <li>
+              <span>E-mail</span>
+              <a href="mailto:dev@charliefonseca.com.br">dev@charliefonseca.com.br</a>
+            </li>
+            <li>
+              <span>LinkedIn</span>
+              <a href="https://www.linkedin.com/in/charlie-fonseca" target="_blank" rel="noopener noreferrer">linkedin.com/in/charlie-fonseca</a>
+            </li>
+            <li>
+              <span>GitHub</span>
+              <a href="https://github.com/charlierf" target="_blank" rel="noopener noreferrer">github.com/charlierf</a>
+            </li>
+            <li>
+              <span>Lattes</span>
+              <a href="https://lattes.cnpq.br/7530102373845778" target="_blank" rel="noopener noreferrer">lattes.cnpq.br/7530102373845778</a>
+            </li>
+          </ul>
+        </div>
+
+        <form class="contact-form" id="dev-contact-form" novalidate>
+          <div class="field">
+            <label for="dev-name" data-i18n="contact.form.name">Nome</label>
+            <input id="dev-name" name="nome" type="text" required>
+          </div>
+          <div class="field">
+            <label for="dev-email" data-i18n="contact.form.email">E-mail</label>
+            <input id="dev-email" name="email" type="email" required>
+          </div>
+          <div class="field">
+            <label for="dev-subject" data-i18n="contact.form.subject">Assunto</label>
+            <input id="dev-subject" name="assunto" type="text" required>
+          </div>
+          <div class="field">
+            <label for="dev-message" data-i18n="contact.form.message">Mensagem</label>
+            <textarea id="dev-message" name="mensagem" rows="5" required></textarea>
+          </div>
+          <button type="submit" class="btn btn--primary btn--full" id="dev-submit-btn" data-i18n="contact.form.submit">Enviar Mensagem</button>
+          <p class="form-status" id="dev-form-status" role="status" aria-live="polite" hidden></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p id="footer-copy">© 2026 Charlie Fonseca · Aracaju/SE</p>
+      <div class="footer-links">
+        <a href="https://charliefonseca.com.br/" data-i18n="nav.hub">← Hub</a>
+        <a href="https://adv.charliefonseca.com.br/" data-i18n="nav.law">Advocacia</a>
+        <a href="https://www.linkedin.com/in/charlie-fonseca" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://github.com/charlierf" target="_blank" rel="noopener noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="/js/translations.js" defer></script>
+  <script src="/js/i18n.js" defer></script>
+  <script src="/js/main.js" defer></script>
+</body>
+</html>
